@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "615186780820",
+    "project_id": "yangu-phar",
+    "storage_bucket": "yangu-phar.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:615186780820:android:c22634261fd55bf2e99a81",
+        "android_client_info": {
+          "package_name": "org.megamind.yanguphar"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCbMmcXkP69Xo2nWeih8LOE_5MNLKMj7rM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
