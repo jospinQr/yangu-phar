@@ -19,6 +19,10 @@ interface AuthRepository {
 
     val getCurrentUser: Flow<Result<User?>>
 
+    suspend fun sendPasswordResetEmail(email: String): Flow<Result<Unit>>
+
+    suspend fun checkIfEmailExists(email: String): Flow<Result<Boolean>>
+
 
 }
 

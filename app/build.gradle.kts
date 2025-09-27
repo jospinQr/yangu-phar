@@ -53,6 +53,7 @@ dependencies {
     implementation(libs.androidx.material3)
     implementation(libs.androidx.navigation.runtime.ktx)
     implementation(libs.androidx.navigation.compose)
+
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
@@ -75,10 +76,14 @@ dependencies {
     implementation(libs.firebase.firestore)
     implementation(libs.google.auth.services)
 
+    implementation(libs.androidx.material3.window.size.class1)
+    implementation(libs.androidx.adaptive)
 
     testImplementation(kotlin("test"))
     // MockK (recommandé pour Kotlin)
     testImplementation(libs.mockk)
     testImplementation(libs.kotlinx.coroutines.test)
+
+    implementation(libs.androidx.material.icons.extended)
 
 }

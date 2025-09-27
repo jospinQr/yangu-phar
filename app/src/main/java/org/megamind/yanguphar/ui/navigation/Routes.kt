@@ -1,4 +1,4 @@
-package org.megamind.yanguphar.ui.theme.navigation
+package org.megamind.yanguphar.ui.navigation
 
 enum class Routes(name: String) {
 

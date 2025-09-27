@@ -54,10 +54,10 @@ class AuthService(
 
     }
 
-    suspend fun signInWithGoogle(): User {
+    fun signInWithGoogle(): User {
         val firebaseUser = authManager.getCurrentUser()
             ?: throw Exception("Utilisateur non connecté")
-        
+
         return User(
             id = firebaseUser.uid,
             email = firebaseUser.email,
@@ -65,11 +65,11 @@ class AuthService(
         )
     }
 
-    suspend fun logOut() {
+    fun logOut() {
         authManager.signOut()
     }
 
-    suspend fun getCurrentUser(): User? {
+    fun getCurrentUser(): User? {
 
         val currentUser = firebaseAuth.currentUser ?: return null
         return User(
@@ -77,6 +77,36 @@ class AuthService(
             email = currentUser.email,
             name = currentUser.displayName
         )
+    }
+
+    /**
+     * Envoie un email de réinitialisation de mot de passe à l'utilisateur.
+     *
+     * @param email L'adresse email de l'utilisateur qui souhaite réinitialiser son mot de passe
+     * @throws Exception Si l'email n'est pas valide ou si l'envoi échoue
+     */
+    suspend fun sendPasswordResetEmail(email: String) {
+        try {
+            firebaseAuth.sendPasswordResetEmail(email).await()
+        } catch (e: Exception) {
+            throw Exception("Impossible d'envoyer l'email de réinitialisation: ${e.message}")
+        }
+    }
+
+    /**
+     * Vérifie si un email est associé à un compte existant.
+     * Utile pour valider avant d'envoyer l'email de réinitialisation.
+     *
+     * @param email L'adresse email à vérifier
+     * @return true si l'email existe, false sinon
+     */
+    suspend fun checkIfEmailExists(email: String): Boolean {
+        return try {
+            val methods = firebaseAuth.fetchSignInMethodsForEmail(email).await()
+            methods.signInMethods?.isNotEmpty() == true
+        } catch (e: Exception) {
+            false
+        }
     }
 
 

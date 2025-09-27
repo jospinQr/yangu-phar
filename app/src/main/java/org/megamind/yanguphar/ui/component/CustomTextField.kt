@@ -1,4 +1,4 @@
-package org.megamind.yanguphar.ui.theme.component
+package org.megamind.yanguphar.ui.component
 
 
 import androidx.compose.animation.AnimatedVisibility
@@ -26,6 +26,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
@@ -49,7 +50,7 @@ fun AuthTextField(
     value: String,
     onValueChange: (String) -> Unit,
     placeHolder: String = "",
-    containerColor: Color = MaterialTheme.colorScheme.background,
+    containerColor: Color = MaterialTheme.colorScheme.surfaceContainerHigh,
     contentColor: Color = MaterialTheme.colorScheme.onBackground,
     label: String = "",
     enabled: Boolean = true,
@@ -67,11 +68,13 @@ fun AuthTextField(
         Text(
             modifier = Modifier.padding(start = 22.dp),
             text = label,
-            style = MaterialTheme.typography.bodySmall
+            style = MaterialTheme.typography.bodySmall,
+            fontWeight = FontWeight.Bold
         )
+        Spacer(modifier = Modifier.height(6.dp))
         TextField(
             modifier = modifier
-                .height(62.dp),
+                .height(68.dp),
             value = value,
             onValueChange = onValueChange,
             enabled = enabled,
@@ -105,8 +108,8 @@ fun AuthTextField(
                 focusedIndicatorColor = Color.Transparent,
                 cursorColor = contentColor,
                 focusedTextColor = contentColor,
-                errorIndicatorColor = Color.Transparent,
-                errorContainerColor = MaterialTheme.colorScheme.errorContainer,
+                errorIndicatorColor = MaterialTheme.colorScheme.error,
+                errorContainerColor = containerColor,
                 unfocusedLeadingIconColor = MaterialTheme.colorScheme.onSurface,
                 focusedLeadingIconColor = MaterialTheme.colorScheme.onSurface,
                 unfocusedTrailingIconColor = MaterialTheme.colorScheme.onSurface,
@@ -170,10 +173,11 @@ fun FormTextField(
                     BorderStroke(
                         0.5.dp,
 
-                        if (isError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onBackground
+                        if (isError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primaryContainer
                     ),
                     RoundedCornerShape(12.dp)
                 )
+
                 .padding(horizontal = 12.dp, vertical = 8.dp)
         ) {
             Row(

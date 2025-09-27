@@ -84,5 +84,29 @@ class AuthRepositoryImp(private val authService: AuthService) : AuthRepository {
         }
     }
 
+    override suspend fun sendPasswordResetEmail(email: String): Flow<Result<Unit>> = flow {
+        emit(Result.Loading)
+        try {
+            authService.sendPasswordResetEmail(email)
+            emit(Result.Success(Unit))
+        } catch (e: Exception) {
+            emit(Result.Error(e))
+        }
+
+    }
+
+    override suspend fun checkIfEmailExists(email: String): Flow<Result<Boolean>> = flow {
+
+        emit(Result.Loading)
+        try {
+            val exists = authService.checkIfEmailExists(email)
+            emit(Result.Success(exists))
+        } catch (e: Exception) {
+            emit(Result.Error(e))
+        }
+
+
+    }
+
 
 }
